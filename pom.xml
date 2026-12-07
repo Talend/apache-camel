@@ -174,6 +174,7 @@
         <camel-smb.tesb.version>4.8.1.20250320</camel-smb.tesb.version>
         <camel-solr.tesb.version>4.8.10-4.14.8-1</camel-solr.tesb.version>
         <camel-sql.tesb.version>4.8.1.20250320</camel-sql.tesb.version>
+        <camel-spring-rabbitmq.tesb.version>4.8.1.20261207</camel-spring-rabbitmq.tesb.version>
         <camel-tika.tesb.version>4.8.1.20251208</camel-tika.tesb.version>
         <camel-tracing.tesb.version>4.8.10-4.14.7-1</camel-tracing.tesb.version>
         <camel-undertow.tesb.version>4.8.1.20260930</camel-undertow.tesb.version>
@@ -427,6 +428,7 @@
                             <camel-smb.tesb.version>${camel-smb.tesb.version}</camel-smb.tesb.version>
                             <camel-solr.tesb.version>${camel-solr.tesb.version}</camel-solr.tesb.version>
                             <camel-sql.tesb.version>${camel-sql.tesb.version}</camel-sql.tesb.version>
+                            <camel-spring-rabbitmq.tesb.version>${camel-spring-rabbitmq.tesb.version}</camel-spring-rabbitmq.tesb.version>
                             <camel-tika.tesb.version>${camel-tika.tesb.version}</camel-tika.tesb.version>
                             <camel-tracing.tesb.version>${camel-tracing.tesb.version}</camel-tracing.tesb.version>
                             <camel-undertow.tesb.version>${camel-undertow.tesb.version}</camel-undertow.tesb.version>

@@ -30,6 +30,11 @@
     <packaging>jar</packaging>
     <name>Camel :: Spring RabbitMQ</name>
     <description>Camel RabbitMQ Component using Spring RabbitMQ client</description>
+    <version>${revision}</version>
+
+    <properties>
+        <revision>${camel-spring-rabbitmq.tesb.version}</revision>
+    </properties>
 
     <dependencies>
 
