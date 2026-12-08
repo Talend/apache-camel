@@ -460,7 +460,7 @@
         <spring-ldap-version>3.2.11</spring-ldap-version>
         <spring-vault-core-version>3.1.2</spring-vault-core-version>
         <spring-version>6.1.18</spring-version>
-        <spring-rabbitmq-version>3.1.7</spring-rabbitmq-version>
+        <spring-rabbitmq-version>3.2.11</spring-rabbitmq-version>
         <spring-security-version>6.3.8</spring-security-version>
         <spring-ws-version>4.0.12</spring-ws-version>
         <sql-maven-plugin-version>3.0.0</sql-maven-plugin-version>
@@ -2315,7 +2315,7 @@
             <dependency>
                 <groupId>org.apache.camel</groupId>
                 <artifactId>camel-spring-rabbitmq</artifactId>
-                <version>${upstream.version}</version>
+                <version>${camel-spring-rabbitmq.tesb.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.camel</groupId>
