@@ -55,27 +55,38 @@ final class WebsocketHeaders {
     }
 
     /**
-     * The value of the header. The legacy header is used when it is the only one set, or when the route has changed it
-     * and left the prefixed header as received from the consumer. Otherwise the prefixed header wins.
+     * The value of a dispatch header. The legacy header is used when it is the only one set, or when the route has
+     * changed it and left the prefixed header as received from the consumer. A header set by the consumer and removed
+     * by the route, under either name, is not set. Once the route has set one of the prefixed dispatch headers, the
+     * legacy ones are not used, as they may come from an untrusted sender.
      */
     static Object get(Exchange exchange, String name, String legacyName) {
         Object value = exchange.getIn().getHeader(name);
-        if (!isLegacyEnabled()) {
+        if (!isLegacyEnabled() || isSetByRoute(exchange, name)) {
             return value;
         }
+        // the prefixed header is now either missing or as received from the consumer
         Object legacy = exchange.getIn().getHeader(legacyName);
-        if (legacy == null || legacy.equals(value)) {
+        if (legacy == null) {
+            return null;
+        }
+        if (legacy.equals(exchange.getProperty(name + ORIGINAL_SUFFIX))
+                || isSetByRoute(exchange, WebsocketConstants.CONNECTION_KEY)
+                || isSetByRoute(exchange, WebsocketConstants.CONNECTION_KEY_LIST)) {
             return value;
         }
-        if (value == null || value.equals(exchange.getProperty(name + ORIGINAL_SUFFIX))) {
-            if (LEGACY_WARNED.compareAndSet(false, true)) {
-                LOG.warn("Using the deprecated '{}' header, use '{}' instead. Set the system property {}=false to disable"
-                         + " the deprecated headers.",
-                        legacyName, name, WebsocketConstants.LEGACY_HEADERS_PROPERTY);
-            }
-            return legacy;
+        if (LEGACY_WARNED.compareAndSet(false, true)) {
+            LOG.warn("Using the deprecated '{}' header, use '{}' instead. Set the system property {}=false to disable"
+                     + " the deprecated headers.",
+                    legacyName, name, WebsocketConstants.LEGACY_HEADERS_PROPERTY);
         }
-        return value;
+        return legacy;
+    }
+
+    /** Whether the prefixed header has another value than the one set by the consumer, if any. */
+    private static boolean isSetByRoute(Exchange exchange, String name) {
+        Object value = exchange.getIn().getHeader(name);
+        return value != null && !value.equals(exchange.getProperty(name + ORIGINAL_SUFFIX));
     }
 
     /** Whether a client must not be able to set this header through a query parameter. */

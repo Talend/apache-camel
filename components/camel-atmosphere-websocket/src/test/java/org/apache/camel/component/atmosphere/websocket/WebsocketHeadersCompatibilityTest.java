@@ -16,6 +16,7 @@
  */
 package org.apache.camel.component.atmosphere.websocket;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.apache.camel.Exchange;
@@ -34,6 +35,8 @@ class WebsocketHeadersCompatibilityTest extends WebsocketCamelRouterTestSupport 
 
     private static final String NAME = WebsocketConstants.CONNECTION_KEY;
     private static final String LEGACY = WebsocketConstants.LEGACY_CONNECTION_KEY;
+    private static final String LIST = WebsocketConstants.CONNECTION_KEY_LIST;
+    private static final String LEGACY_LIST = WebsocketConstants.LEGACY_CONNECTION_KEY_LIST;
 
     private final AtomicReference<String> listener = new AtomicReference<>();
 
@@ -78,6 +81,53 @@ class WebsocketHeadersCompatibilityTest extends WebsocketCamelRouterTestSupport 
         assertNull(exchange.getIn().getHeader(LEGACY));
         exchange.getIn().setHeader(LEGACY, "other");
         assertEquals("sender", WebsocketHeaders.get(exchange, NAME, LEGACY));
+    }
+
+    @Test
+    void legacyHeadersCannotOverrideThePrefixedHeaderOfTheRoute() {
+        Exchange exchange = newExchange();
+        exchange.getIn().setHeader(NAME, "trusted");
+        exchange.getIn().setHeader(LEGACY, "injected");
+        exchange.getIn().setHeader(LEGACY_LIST, List.of("injected"));
+        assertDispatch(exchange, null, "trusted");
+
+        exchange = newExchange();
+        exchange.getIn().setHeader(LIST, List.of("trusted"));
+        exchange.getIn().setHeader(LEGACY, "injected");
+        exchange.getIn().setHeader(LEGACY_LIST, List.of("injected"));
+        assertDispatch(exchange, List.of("trusted"), null);
+    }
+
+    @Test
+    void legacyHeadersAreUsedWithoutPrefixedHeader() {
+        Exchange exchange = newExchange();
+        exchange.getIn().setHeader(LEGACY, "a");
+        exchange.getIn().setHeader(LEGACY_LIST, List.of("b"));
+        assertDispatch(exchange, List.of("b"), "a");
+    }
+
+    @Test
+    void routeRemovesTheKeyListOfTheConsumer() {
+        // each name of the list, with each name of the fallback key
+        for (String removed : List.of(LIST, LEGACY_LIST)) {
+            for (String key : List.of(NAME, LEGACY)) {
+                Exchange exchange = newExchange();
+                WebsocketHeaders.set(exchange, LIST, LEGACY_LIST, List.of("failed"));
+                assertDispatch(exchange, List.of("failed"), null);
+                exchange.getIn().removeHeader(removed);
+                exchange.getIn().setHeader(key, "fallback");
+                assertDispatch(exchange, null, "fallback");
+            }
+        }
+    }
+
+    private static Exchange newExchange() {
+        return new DefaultExchange(new DefaultCamelContext());
+    }
+
+    private static void assertDispatch(Exchange exchange, List<String> keys, String key) {
+        assertEquals(keys, WebsocketHeaders.get(exchange, LIST, LEGACY_LIST));
+        assertEquals(key, WebsocketHeaders.get(exchange, NAME, LEGACY));
     }
 
     @Test
