@@ -720,7 +720,7 @@
             <dependency>
                 <groupId>org.apache.camel</groupId>
                 <artifactId>camel-atmosphere-websocket</artifactId>
-                <version>${upstream.version}</version>
+                <version>${camel-atmosphere-websocket.tesb.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.camel</groupId>

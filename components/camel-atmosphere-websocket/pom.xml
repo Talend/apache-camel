@@ -31,8 +31,10 @@
     <packaging>jar</packaging>
     <name>Camel :: Atmosphere WebSocket Servlet</name>
     <description>Camel Atmosphere WebSocket Servlet</description>
+    <version>${revision}</version>
 
     <properties>
+        <revision>${camel-atmosphere-websocket.tesb.version}</revision>
     </properties>
 
     <dependencies>

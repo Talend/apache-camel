@@ -24,17 +24,27 @@ import org.apache.camel.spi.Metadata;
 public final class WebsocketConstants {
 
     @Metadata(description = "The connection key.", javaType = "java.lang.String")
-    public static final String CONNECTION_KEY = "websocket.connectionKey";
+    public static final String CONNECTION_KEY = "CamelAtmosphereWebsocketConnectionKey";
     @Metadata(description = "The list of connection keys.", javaType = "java.util.List")
-    public static final String CONNECTION_KEY_LIST = "websocket.connectionKey.list";
-    public static final String SEND_TO_ALL = "websocket.sendToAll";
+    public static final String CONNECTION_KEY_LIST = "CamelAtmosphereWebsocketConnectionKeyList";
+    public static final String SEND_TO_ALL = "CamelAtmosphereWebsocketSendToAll";
     @Metadata(label = "consumer",
               description = "The type of event received. It can be `ONOPEN_EVENT_TYPE`, `ONERROR_EVENT_TYPE` or `ONCLOSE_EVENT_TYPE`.",
               javaType = "int")
-    public static final String EVENT_TYPE = "websocket.eventType";
+    public static final String EVENT_TYPE = "CamelAtmosphereWebsocketEventType";
     @Metadata(label = "consumer", description = "The type of error that occurred. It can be `MESSAGE_NOT_SENT_ERROR_TYPE`.",
               javaType = "int")
-    public static final String ERROR_TYPE = "websocket.errorType";
+    public static final String ERROR_TYPE = "CamelAtmosphereWebsocketErrorType";
+
+    // Names used before CVE-2026-71300. They are outside the Camel namespace, see WebsocketHeaders.
+    public static final String LEGACY_CONNECTION_KEY = "websocket.connectionKey";
+    public static final String LEGACY_CONNECTION_KEY_LIST = "websocket.connectionKey.list";
+    public static final String LEGACY_SEND_TO_ALL = "websocket.sendToAll";
+    public static final String LEGACY_EVENT_TYPE = "websocket.eventType";
+    public static final String LEGACY_ERROR_TYPE = "websocket.errorType";
+
+    /** System property to set to {@code false} to disable the legacy header names. */
+    public static final String LEGACY_HEADERS_PROPERTY = "camel.atmosphere.websocket.legacyHeaders";
 
     public static final int ONOPEN_EVENT_TYPE = 1;
     public static final int ONCLOSE_EVENT_TYPE = 0;

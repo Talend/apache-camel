@@ -108,3 +108,10 @@ And the equivalent Spring sample:
 
 
 include::spring-boot:partial$starter.adoc[]
+
+== Header names (CVE-2026-71300)
+
+The WebSocket headers are now prefixed with `CamelAtmosphereWebsocket` (for example
+`CamelAtmosphereWebsocketConnectionKey`). The former `websocket.*` headers are deprecated but still set by the consumer
+and honoured by the producer, and HTTP based transports filter them from inbound requests. Other transports (JMS,
+Kafka, ...) do not: set the `camel.atmosphere.websocket.legacyHeaders=false` system property to disable them.

@@ -34,6 +34,18 @@ public class CxfRsHeaderFilterStrategy extends DefaultHeaderFilterStrategy {
         getInFilter().add(CxfConstants.LEGACY_OPERATION_NAME.toLowerCase());
         getInFilter().add(CxfConstants.LEGACY_OPERATION_NAMESPACE.toLowerCase());
 
+        // CVE-2026-71300: a client must not choose the WebSocket peers through the legacy camel-atmosphere-websocket headers
+        getOutFilter().add("websocket.connectionkey");
+        getOutFilter().add("websocket.connectionkey.list");
+        getOutFilter().add("websocket.sendtoall");
+        getOutFilter().add("websocket.eventtype");
+        getOutFilter().add("websocket.errortype");
+        getInFilter().add("websocket.connectionkey");
+        getInFilter().add("websocket.connectionkey.list");
+        getInFilter().add("websocket.sendtoall");
+        getInFilter().add("websocket.eventtype");
+        getInFilter().add("websocket.errortype");
+
         getOutFilter().add("Content-Type".toLowerCase());
         // Support to filter the Content-Type case insensitive
         setLowerCase(true);
