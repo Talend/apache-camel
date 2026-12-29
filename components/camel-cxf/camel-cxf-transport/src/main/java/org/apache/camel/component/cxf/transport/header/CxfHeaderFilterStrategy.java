@@ -59,6 +59,18 @@ public class CxfHeaderFilterStrategy extends DefaultHeaderFilterStrategy {
         getInFilter().add(CxfConstants.LEGACY_OPERATION_NAMESPACE.toLowerCase());
 
         // Request and response context Maps will be passed to CXF Client APIs
+        // CVE-2026-71300: a client must not choose the WebSocket peers through the legacy camel-atmosphere-websocket headers
+        getOutFilter().add("websocket.connectionkey");
+        getOutFilter().add("websocket.connectionkey.list");
+        getOutFilter().add("websocket.sendtoall");
+        getOutFilter().add("websocket.eventtype");
+        getOutFilter().add("websocket.errortype");
+        getInFilter().add("websocket.connectionkey");
+        getInFilter().add("websocket.connectionkey.list");
+        getInFilter().add("websocket.sendtoall");
+        getInFilter().add("websocket.eventtype");
+        getInFilter().add("websocket.errortype");
+
         getOutFilter().add(Client.REQUEST_CONTEXT.toLowerCase());
         getOutFilter().add(Client.RESPONSE_CONTEXT.toLowerCase());
 

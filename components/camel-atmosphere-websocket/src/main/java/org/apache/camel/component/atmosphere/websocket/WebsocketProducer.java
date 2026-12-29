@@ -82,12 +82,18 @@ public class WebsocketProducer extends DefaultProducer {
             for (final WebSocket websocket : getEndpoint().getWebSocketStore().getAllWebSockets()) {
                 sendMessage(websocket, message);
             }
-        } else if (in.getHeader(WebsocketConstants.CONNECTION_KEY_LIST) != null) {
-            List<String> connectionKeyList = in.getHeader(WebsocketConstants.CONNECTION_KEY_LIST, List.class);
-            messageDistributor(connectionKeyList, message);
         } else {
-            String connectionKey = in.getHeader(WebsocketConstants.CONNECTION_KEY, String.class);
-            messageDistributor(Arrays.asList(connectionKey), message);
+            Object keys = WebsocketHeaders.get(exchange, WebsocketConstants.CONNECTION_KEY_LIST,
+                    WebsocketConstants.LEGACY_CONNECTION_KEY_LIST);
+            if (keys != null) {
+                List<String> connectionKeyList = exchange.getContext().getTypeConverter().convertTo(List.class, exchange, keys);
+                messageDistributor(connectionKeyList, message);
+            } else {
+                Object key = WebsocketHeaders.get(exchange, WebsocketConstants.CONNECTION_KEY,
+                        WebsocketConstants.LEGACY_CONNECTION_KEY);
+                String connectionKey = exchange.getContext().getTypeConverter().convertTo(String.class, exchange, key);
+                messageDistributor(Arrays.asList(connectionKey), message);
+            }
         }
     }
 

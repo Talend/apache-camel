@@ -41,6 +41,13 @@ public class HttpHeaderFilterStrategy extends org.apache.camel.http.base.HttpHea
         getInFilter().add("operationname");
         getInFilter().add("operationnamespace");
 
+        // CVE-2026-71300: a client must not choose the WebSocket peers through the legacy camel-atmosphere-websocket headers
+        getInFilter().add("websocket.connectionkey");
+        getInFilter().add("websocket.connectionkey.list");
+        getInFilter().add("websocket.sendtoall");
+        getInFilter().add("websocket.eventtype");
+        getInFilter().add("websocket.errortype");
+
         // filter headers begin with "Camel" or "org.apache.camel"
         // must ignore case for Http based transports
         setOutFilterStartsWith(CAMEL_FILTER_STARTS_WITH);

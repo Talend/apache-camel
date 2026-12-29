@@ -37,6 +37,13 @@ public class VertxHttpHeaderFilterStrategy extends DefaultHeaderFilterStrategy {
         // must ignore case for Http based transports
         setOutFilterStartsWith(CAMEL_FILTER_STARTS_WITH);
         setInFilterStartsWith(CAMEL_FILTER_STARTS_WITH);
+
+        // CVE-2026-71300: a client must not choose the WebSocket peers through the legacy camel-atmosphere-websocket headers
+        getInFilter().add("websocket.connectionkey");
+        getInFilter().add("websocket.connectionkey.list");
+        getInFilter().add("websocket.sendtoall");
+        getInFilter().add("websocket.eventtype");
+        getInFilter().add("websocket.errortype");
     }
 
 }

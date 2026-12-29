@@ -88,7 +88,8 @@ public class WebsocketConsumer extends ServletConsumer {
         final Exchange exchange = createExchange(true);
 
         // set header and body
-        exchange.getIn().setHeader(WebsocketConstants.CONNECTION_KEY, connectionKey);
+        WebsocketHeaders.set(exchange, WebsocketConstants.CONNECTION_KEY, WebsocketConstants.LEGACY_CONNECTION_KEY,
+                connectionKey);
         exchange.getIn().setBody(message);
 
         // use default consumer callback
@@ -100,11 +101,14 @@ public class WebsocketConsumer extends ServletConsumer {
         final Exchange exchange = createExchange(true);
 
         // set header
-        exchange.getIn().setHeader(WebsocketConstants.CONNECTION_KEY, connectionKey);
-        exchange.getIn().setHeader(WebsocketConstants.EVENT_TYPE, eventType);
+        WebsocketHeaders.set(exchange, WebsocketConstants.CONNECTION_KEY, WebsocketConstants.LEGACY_CONNECTION_KEY,
+                connectionKey);
+        WebsocketHeaders.set(exchange, WebsocketConstants.EVENT_TYPE, WebsocketConstants.LEGACY_EVENT_TYPE, eventType);
 
         for (Map.Entry<String, String> param : queryMap.entrySet()) {
-            exchange.getIn().setHeader(param.getKey(), param.getValue());
+            if (!WebsocketHeaders.isReserved(param.getKey())) {
+                exchange.getIn().setHeader(param.getKey(), param.getValue());
+            }
         }
 
         // use default consumer callback
@@ -116,8 +120,10 @@ public class WebsocketConsumer extends ServletConsumer {
         final Exchange exchange = createExchange(true);
 
         // set header and body
-        exchange.getIn().setHeader(WebsocketConstants.CONNECTION_KEY_LIST, failedConnectionKeys);
-        exchange.getIn().setHeader(WebsocketConstants.ERROR_TYPE, WebsocketConstants.MESSAGE_NOT_SENT_ERROR_TYPE);
+        WebsocketHeaders.set(exchange, WebsocketConstants.CONNECTION_KEY_LIST, WebsocketConstants.LEGACY_CONNECTION_KEY_LIST,
+                failedConnectionKeys);
+        WebsocketHeaders.set(exchange, WebsocketConstants.ERROR_TYPE, WebsocketConstants.LEGACY_ERROR_TYPE,
+                WebsocketConstants.MESSAGE_NOT_SENT_ERROR_TYPE);
         exchange.getIn().setBody(message);
 
         // use default consumer callback
